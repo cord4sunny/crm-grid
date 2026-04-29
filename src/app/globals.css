@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+/* Skeleton loading pulse animation */
+.skeleton-pulse {
+  @apply bg-gray-200 dark:bg-gray-700/60 rounded;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Always-visible horizontal scrollbar for leads table */
+.leads-table-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.leads-table-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.leads-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.leads-table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+.leads-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  .leads-table-scroll::-webkit-scrollbar-thumb {
+    background: rgba(107, 114, 128, 0.5);
+  }
+  .leads-table-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.7);
+  }
+}
+
+/* Leads owner select override */
+.leads-owner-select .ant-select-selection-item {
+  @apply !text-[12px] !font-medium;
+}
+.leads-owner-select .ant-select-selection-placeholder {
+  @apply !text-[12px];
+}
